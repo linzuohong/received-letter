@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>收到一封信</title>
+  <meta name="description" content="不长，但我想认真一点。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="有封信想给你看">
+  <meta property="og:description" content="不长，但我想认真一点。">
+  <meta name="theme-color" content="#150811">
+  <meta property="og:image" content="https://placehold.co/1200x630/150811/f6a9c4?text=收到一封信">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23150811'/%3E%3Cpath d='M7 10.5h18v11H7z' fill='%23f6b5c9'/%3E%3Cpath d='M7 10.5l9 7 9-7' fill='none' stroke='%23150811' stroke-width='1.7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__label">LATE LETTER - LOADING</div>
+    <div class="boot__count" id="bootCount">000</div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div id="progress" aria-hidden="true"></div>
+
+  <audio id="bgm" preload="auto" loop playsinline webkit-playsinline x5-playsinline>
+    <source src="assets/Maroon.m4a" type="audio/mp4">
+    <source src="assets/Maroon.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="topbar" aria-label="页面工具">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <span>收到一封信</span>
+    </div>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="播放音乐" title="播放音乐">
+      <span class="sound-wave"></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="gate panel" id="gate">
+      <div class="gate__copy">
+        <p class="eyebrow">FOR LUO TONGXUE</p>
+        <h1><span>收到</span><span>一封信</span></h1>
+        <p class="lead">不用紧张，信不长。只是林同学这次想认真一点。</p>
+      </div>
+      <button class="letter" id="openLetter" type="button" aria-label="打开这封信">
+        <span class="letter__flap"></span>
+        <span class="letter__paper">
+          <span>罗同学</span>
+          <span>请查收</span>
+        </span>
+      </button>
+      <p class="scroll-cue" id="audioHint">点一下信封，音乐和故事一起开始</p>
+    </section>
+
+    <section class="panel intro" id="intro">
+      <div class="letter-stage">
+        <p class="chapter-mark">01 / LATE LETTER</p>
+        <div class="letter-lines">
+          <p class="mask-line">罗同学你好。</p>
+          <p class="mask-line">这封信来得有点晚，</p>
+          <p class="mask-line">但不是临时想起来的。</p>
+        </div>
+        <p class="letter-aside">有些话放了太久，开口会变得不熟练。所以这次，我换一种方式说。</p>
+      </div>
+    </section>
+
+    <section class="panel chat" id="chat">
+      <div class="section-label">那天的对话</div>
+      <div class="phone-shell">
+        <div class="phone-top">
+          <span>罗同学</span>
+          <i></i>
+        </div>
+        <div class="bubbles">
+          <p class="bubble them">你喜欢什么样的女生？</p>
+          <p class="bubble me">你这样的。</p>
+          <p class="bubble them">除了我这样的，你还喜欢什么样的女生吗？</p>
+          <p class="bubble me">没有。</p>
+          <p class="bubble them emphasis">既然喜欢，为什么不行动呢？</p>
+          <p class="bubble me">我不敢。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon-divider" id="ribbon1" aria-hidden="true">
+      <canvas class="ribbon-canvas"></canvas>
+      <span class="ribbon-label">THE SILENCE CAME</span>
+    </div>
+
+    <section class="panel silence" id="silence">
+      <div class="quiet-card">
+        <p class="section-label">很长的沉默</p>
+        <h2 class="display-title">我不是没有感觉，<span>是太想等到确定。</span></h2>
+        <p>那段很长的沉默里，我其实也有后悔。只是越想说清楚，越不知道从哪一句开始。</p>
+      </div>
+    </section>
+
+    <section class="panel choices" id="choices">
+      <div class="section-label">一次迟到的自检</div>
+      <h2 class="display-title">以前为什么没行动？</h2>
+      <div class="choice-grid" aria-label="互动选择">
+        <button class="choice" type="button" data-reply="这个答案太诚实了：怕说错，也怕说对之后不知道怎么往前走。">怕说错</button>
+        <button class="choice" type="button" data-reply="是的，我以前把“确定性”看得太重，反而错过了最该主动的时候。">想等确定</button>
+        <button class="choice" type="button" data-reply="主动技能点得确实有点晚，但现在终于开始加点了。">技能点太晚</button>
+        <button class="choice" type="button" data-reply="你都把台阶修到我面前了，我再不走就不礼貌了。">台阶已到账</button>
+      </div>
+      <p class="choice-reply" id="choiceReply">点一个理由，看看林同学怎么狡辩。</p>
+    </section>
+
+    <section class="panel archive" id="archive">
+      <div class="archive__head">
+        <p class="section-label">迟到事项清单</p>
+        <h2 class="display-title">林同学提交材料</h2>
+      </div>
+      <div class="archive-list">
+        <button class="archive-row" type="button" data-note="不是没感觉，是太想等到确定。">
+          <span>01</span>
+          <strong>沉默</strong>
+          <em>那段没有开口的时间</em>
+          <i>查看</i>
+        </button>
+        <button class="archive-row" type="button" data-note="我以前确实挺怂的，这句先承认。">
+          <span>02</span>
+          <strong>不敢</strong>
+          <em>主动技能点得有点晚</em>
+          <i>查看</i>
+        </button>
+        <button class="archive-row" type="button" data-note="你都把台阶修到我面前了，我再不走就不礼貌了。">
+          <span>03</span>
+          <strong>台阶</strong>
+          <em>伟大的引导型恋人提供</em>
+          <i>查看</i>
+        </button>
+        <button class="archive-row" type="button" data-note="这次我想认真靠近你。">
+          <span>04</span>
+          <strong>主动</strong>
+          <em>本次提交的核心内容</em>
+          <i>查看</i>
+        </button>
+      </div>
+      <p class="archive-note" id="archiveNote">点开一项，验收迟到文件。</p>
+    </section>
+
+    <div class="ribbon-divider pink" id="ribbon2" aria-hidden="true">
+      <canvas class="ribbon-canvas"></canvas>
+      <span class="ribbon-label">RESPOND THIS TIME</span>
+    </div>
+
+    <section class="panel ballpit-panel" id="ballpitPanel">
+      <canvas id="ballpit" aria-label="可以拖动的小球互动区"></canvas>
+      <div class="ballpit-copy">
+        <p class="section-label">一点点互动</p>
+        <h2 class="display-title">你动一下，<span>它就会回应。</span></h2>
+        <p>这句话听起来像网页说明，但其实也像我想补上的事。</p>
+      </div>
+    </section>
+
+    <section class="panel prompt" id="prompt">
+      <div class="prompt-box">
+        <p class="section-label">伟大的引导型恋人</p>
+        <h2 class="display-title">你都把台阶修到我面前了，<span>我再不走，就不礼貌了。</span></h2>
+        <button class="mini-btn" id="easterBtn" type="button">这句可以验收吗？</button>
+        <p class="easter" id="easterText">可以，但建议林同学继续主动。</p>
+      </div>
+    </section>
+
+    <section class="panel finale" id="finale">
+      <p class="kicker">SUBMISSION</p>
+      <h2 id="typedLine" aria-live="polite"></h2>
+      <p class="final-note">你说你是伟大的引导型恋人。那这次，林同学来交作业了。<br>我喜欢你。说出来好像有点不熟练，但这次我不想再绕开了。</p>
+      <div class="actions">
+        <a class="primary-action" id="qqLink" href="mqq://im/chat?chat_type=wpa&uin=1311831475&version=1&src_type=web" data-qq="1311831475">验收一下</a>
+        <button class="secondary-action" id="copyBtn" type="button">复制回信暗号</button>
+      </div>
+      <p class="sign">林同学</p>
+    </section>
+  </main>
+
+  <nav class="dot-nav" id="dotNav" aria-label="页面导航"></nav>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <button class="heart-btn" id="heartBtn" type="button" aria-label="点赞" title="喜欢这个页面">
+    <svg class="heart-icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.5l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+    <span class="heart-count" id="heartCount">0</span>
+  </button>
+
+  <script src="js/ballpit.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

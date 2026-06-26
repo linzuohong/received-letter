@@ -1,0 +1,5 @@
+/* 霞鹜文楷 — 手写温暖感中文字体，通过 jsDelivr CDN 加载子集化 woff2 */
+/* font-display: swap 确保字体加载不阻塞渲染，先显示系统字体再替换 */
+
+@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css');
+@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css');
